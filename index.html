@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ranjith Kumar T M — Data & Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F8F6F1;
+      --ink: #0D0D0D;
+      --red: #E8281A;
+      --yellow: #F5C842;
+      --blue: #1A3AE8;
+      --muted: #6B6B6B;
+      --rule: #0D0D0D;
+      --card-bg: #EDEAE3;
+      --display: 'Bebas Neue', sans-serif;
+      --serif: 'Libre Baskerville', serif;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'IBM Plex Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── MASTHEAD ─────────────────────────────────────── */
+    .masthead {
+      border-bottom: 3px solid var(--ink);
+      padding: 0.6rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .masthead-date {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .masthead-tagline {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero {
+      border-bottom: 3px solid var(--ink);
+      display: grid;
+      grid-template-columns: 1fr 1px 2fr 1px 1fr;
+    }
+
+    .hero-col { padding: 2.5rem 2rem; }
+    .hero-divider { background: var(--ink); }
+
+    /* Left col */
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .issue-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1rem;
+    }
+
+    .hero-role {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: auto;
+      padding-top: 2rem;
+    }
+
+    /* Center col — BIG NAME */
+    .hero-center {
+      text-align: center;
+      border-left: 1px solid var(--ink);
+      border-right: 1px solid var(--ink);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-name {
+      font-family: var(--display);
+      font-size: clamp(4rem, 9vw, 8.5rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-name .highlight-word {
+      color: var(--red);
+      display: block;
+    }
+
+    .hero-subname {
+      font-family: var(--display);
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      display: block;
+    }
+
+    .hero-decoration {
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      width: 12rem;
+      height: 12rem;
+      background: var(--yellow);
+      border-radius: 50%;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    .hero-location {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      z-index: 1;
+    }
+
+    /* Right col */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hero-nav {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-nav a {
+      display: block;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--card-bg);
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+
+    .hero-nav a:hover { color: var(--red); }
+
+    .hero-links {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      padding: 0.45rem 0.9rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      transition: all 0.2s;
+      width: fit-content;
+    }
+
+    .pill-link:hover { background: var(--ink); color: var(--bg); }
+    .pill-link.red { border-color: var(--red); color: var(--red); }
+    .pill-link.red:hover { background: var(--red); color: white; }
+
+    /* ── TICKER ───────────────────────────────────────── */
+    .ticker {
+      background: var(--ink);
+      color: var(--yellow);
+      padding: 0.5rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .ticker-inner {
+      display: inline-flex;
+      animation: ticker 28s linear infinite;
+      gap: 0;
+    }
+
+    .ticker-item {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0 2.5rem;
+    }
+
+    .ticker-item::after {
+      content: '◆';
+      margin-left: 2.5rem;
+      color: var(--red);
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── STATS BAR ────────────────────────────────────── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .stat-cell {
+      padding: 1.25rem 1.5rem;
+      border-right: 1px solid var(--ink);
+      text-align: center;
+    }
+
+    .stat-cell:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: var(--display);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--ink);
+      display: block;
+    }
+
+    .stat-num.red { color: var(--red); }
+    .stat-num.blue { color: var(--blue); }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      display: block;
+      line-height: 1.4;
+    }
+
+    /* ── SECTION RULE ─────────────────────────────────── */
+    .section-rule {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--ink);
+      border-top: 3px solid var(--ink);
+    }
+
+    .section-rule-label {
+      font-family: var(--display);
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .section-rule-tag {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--red);
+      color: white;
+      padding: 0.15rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    .section-rule-line {
+      flex: 1;
+      height: 1px;
+      background: var(--ink);
+      opacity: 0.2;
+    }
+
+    .section-rule-num {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    /* ── PROJECTS ─────────────────────────────────────── */
+    .projects-layout {
+      display: grid;
+      grid-template-columns: 2fr 1px 1fr;
+      border-bottom: 3px solid var(--ink);
+      min-height: 480px;
+    }
+
+    .project-main {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--ink);
+    }
+
+    .project-main-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+
+    .project-main-title {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-main-body {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-results-inline {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .res {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+
+    .res-num {
+      font-family: var(--display);
+      font-size: 1.8rem;
+      line-height: 1;
+      color: var(--red);
+      min-width: 4rem;
+    }
+
+    .res-desc { color: var(--muted); }
+
+    .project-tags-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ptag {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.55rem;
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      color: var(--ink);
+    }
+
+    .project-link-inline {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border-bottom: 1px solid var(--blue);
+      padding-bottom: 0.1rem;
+    }
+
+    .project-link-inline:hover { color: var(--red); border-color: var(--red); }
+
+    /* Side projects list */
+    .projects-side {
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .side-project {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--card-bg);
+    }
+
+    .side-project:last-child { border-bottom: none; }
+
+    .side-num {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+    }
+
+    .side-title {
+      font-family: var(--display);
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .side-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 0.75rem;
+    }
+
+    .side-result {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--red);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── EXPERIENCE ───────────────────────────────────── */
+    .exp-layout {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .exp-col {
+      padding: 2.5rem 2rem;
+    }
+
+    .exp-col:first-child { border-right: 1px solid var(--ink); }
+
+    .exp-headline {
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-company {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.4rem;
+    }
+
+    .exp-date {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .exp-body {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .exp-body li {
+      margin-left: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .exp-highlight {
+      display: inline;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* ── SKILLS ───────────────────────────────────────── */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .skill-col {
+      padding: 2rem 1.75rem;
+      border-right: 1px solid var(--ink);
+    }
+
+    .skill-col:last-child { border-right: none; }
+
+    .skill-col-title {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .skill-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .skill-item {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-item::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: var(--red);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── EDUCATION ────────────────────────────────────── */
+    .edu-layout {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .edu-cell {
+      padding: 2rem 1.75rem;
+      border-right: 1px solid var(--ink);
+    }
+
+    .edu-cell:last-child { border-right: none; }
+
+    .edu-degree {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-school {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-meta {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--red);
+    }
+
+    .edu-certs {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .cert-item {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.04em;
+      color: var(--blue);
+      text-decoration: underline;
+      line-height: 1.4;
+    }
+
+    .cert-item:hover { color: var(--red); }
+
+    .cert-issuer {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.6rem;
+      display: block;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    .footer {
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .footer-left {
+      padding: 3rem 2rem;
+      border-right: 1px solid #2A2A2A;
+    }
+
+    .footer-headline {
+      font-family: var(--display);
+      font-size: clamp(3rem, 6vw, 6rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      margin-bottom: 2rem;
+    }
+
+    .footer-headline span { color: var(--yellow); }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      padding: 0.6rem 1.25rem;
+      border: 1px solid #3A3A3A;
+      color: #9A9A9A;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    .footer-link:hover { border-color: var(--yellow); color: var(--yellow); }
+    .footer-link.primary { background: var(--red); color: white; border-color: var(--red); }
+    .footer-link.primary:hover { background: #C81F14; border-color: #C81F14; }
+
+    .footer-right {
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .footer-open {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6A6A6A;
+    }
+
+    .footer-open span {
+      display: block;
+      font-family: var(--display);
+      font-size: 1.2rem;
+      color: var(--yellow);
+      letter-spacing: 0.08em;
+      margin-top: 0.25rem;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: #3A3A3A;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-divider { display: none; }
+      .hero-center { border: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+      .stats-bar { grid-template-columns: repeat(3, 1fr); }
+      .stat-cell:nth-child(3) { border-right: none; }
+      .projects-layout { grid-template-columns: 1fr; }
+      .projects-side { border-top: 1px solid var(--ink); }
+      .exp-layout { grid-template-columns: 1fr; }
+      .exp-col:first-child { border-right: none; border-bottom: 1px solid var(--ink); }
+      .skills-layout { grid-template-columns: repeat(2, 1fr); }
+      .skill-col:nth-child(2) { border-right: none; }
+      .skill-col:nth-child(3) { border-top: 1px solid var(--ink); }
+      .edu-layout { grid-template-columns: 1fr; }
+      .edu-cell { border-right: none; border-bottom: 1px solid var(--ink); }
+      .footer { grid-template-columns: 1fr; }
+      .footer-left { border-right: none; border-bottom: 1px solid #2A2A2A; }
+      .masthead { flex-direction: column; gap: 0.3rem; text-align: center; padding: 0.75rem; }
+    }
+
+    /* ── SCROLL ANIM ──────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <span class="masthead-date">Bengaluru, Karnataka — 2026</span>
+    <span class="masthead-tagline">Analytics · Operations · Machine Learning</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-col hero-left">
+      <div class="issue-label">▶ Open to Work</div>
+      <p class="hero-role">MBA in Business Analytics & Marketing. I turn complex data into decisions that actually move the needle.</p>
+    </div>
+
+    <div class="hero-divider"></div>
+
+    <div class="hero-center hero-col">
+      <div class="hero-decoration"></div>
+      <div class="hero-name">
+        <span>RANJITH</span>
+        <span>KUMAR</span>
+        <span class="highlight-word">T M</span>
+      </div>
+      <div class="hero-location">▸ Bengaluru, India</div>
+    </div>
+
+    <div class="hero-divider"></div>
+
+    <div class="hero-col hero-right">
+      <nav class="hero-nav">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="hero-links">
+        <a href="https://linkedin.com/in/ranjith-kumar-t-m" target="_blank" class="pill-link red">LinkedIn ↗</a>
+        <a href="https://github.com/jith2002" target="_blank" class="pill-link">GitHub ↗</a>
+        <a href="mailto:ranjith67h@gmail.com" class="pill-link">Email ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">SQL · Python · Power BI</span>
+      <span class="ticker-item">Fraud Detection · 70% Precision</span>
+      <span class="ticker-item">CSAT 1–2 → 4–5</span>
+      <span class="ticker-item">1M+ Records Analyzed</span>
+      <span class="ticker-item">AUC-ROC 82.7%</span>
+      <span class="ticker-item">1,497 SKUs Forecasted</span>
+      <span class="ticker-item">KYC · AML · SLA Management</span>
+      <span class="ticker-item">MBA · CGPA 8.72</span>
+      <span class="ticker-item">SQL · Python · Power BI</span>
+      <span class="ticker-item">Fraud Detection · 70% Precision</span>
+      <span class="ticker-item">CSAT 1–2 → 4–5</span>
+      <span class="ticker-item">1M+ Records Analyzed</span>
+      <span class="ticker-item">AUC-ROC 82.7%</span>
+      <span class="ticker-item">1,497 SKUs Forecasted</span>
+      <span class="ticker-item">KYC · AML · SLA Management</span>
+      <span class="ticker-item">MBA · CGPA 8.72</span>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar reveal">
+    <div class="stat-cell">
+      <span class="stat-num red">~70%</span>
+      <span class="stat-label">Fraud Model<br/>Precision</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">4–5</span>
+      <span class="stat-label">CSAT Score<br/>After Redesign</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num blue">1M+</span>
+      <span class="stat-label">Records<br/>Analyzed</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num red">82.7%</span>
+      <span class="stat-label">Churn Model<br/>AUC-ROC</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">1,497</span>
+      <span class="stat-label">SKUs<br/>Forecasted</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num blue">8.72</span>
+      <span class="stat-label">MBA CGPA<br/>PES University</span>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section-rule" id="projects">
+    <span class="section-rule-label">Projects</span>
+    <span class="section-rule-tag">Featured Work</span>
+    <div class="section-rule-line"></div>
+    <span class="section-rule-num">03 Projects</span>
+  </div>
+
+  <div class="projects-layout">
+    <div class="project-main reveal">
+      <div class="project-main-eyebrow">01 — Market Analysis</div>
+      <h2 class="project-main-title">THE ONE-HIT<br/>WONDER<br/>PROBLEM</h2>
+      <p class="project-main-body">
+        Why do 55% of products on a marketplace sell exactly once and never again — despite having similar reviews and higher prices than successful sellers? A consulting-style investigation into the invisible mechanics of marketplace survival.
+      </p>
+      <div class="project-results-inline">
+        <div class="res">
+          <span class="res-num">55%</span>
+          <span class="res-desc">of all products sold exactly once — across 32,951 unique items</span>
+        </div>
+        <div class="res">
+          <span class="res-num">85%</span>
+          <span class="res-desc">one-hit rate in Fashion — the worst performing category</span>
+        </div>
+      </div>
+      <div class="project-tags-inline">
+        <span class="ptag">Python</span>
+        <span class="ptag">pandas</span>
+        <span class="ptag">seaborn</span>
+        <span class="ptag">Cohort Analysis</span>
+        <span class="ptag">EDA</span>
+      </div>
+      <a href="https://github.com/jith2002/one-hit-wonder-ecommerce" target="_blank" class="project-link-inline">View on GitHub →</a>
+    </div>
+
+    <div style="background: var(--ink); width: 1px;"></div>
+
+    <div class="projects-side">
+      <div class="side-project reveal">
+        <div class="side-num">02 — Machine Learning</div>
+        <div class="side-title">TELCO CHURN PREDICTION</div>
+        <p class="side-desc">3-stage ML pipeline on 7,043 customer records with SMOTE, threshold tuning at 0.55, and a USD 500/missed-churner business cost model.</p>
+        <div class="side-result">AUC-ROC 82.7% · Recall 55.6% → 71.4%</div>
+        <br/>
+        <a href="https://github.com/jith2002/Customer-Churn-Prediction" target="_blank" class="project-link-inline" style="font-size:0.65rem;">GitHub →</a>
+      </div>
+
+      <div class="side-project reveal">
+        <div class="side-num">03 — Power BI Dashboard</div>
+        <div class="side-title">BLINKIT SALES DASHBOARD</div>
+        <p class="side-desc">Interactive Power BI dashboard analyzing $1.20M in retail sales across outlet formats, product categories, and location tiers — with DAX measures, Power Query transformation, and executive-ready layout.</p>
+        <div class="side-result">$1.20M sales · 8,523 items · Tier 3 = top revenue at $0.47M</div>
+        <br/>
+        <a href="https://github.com/jith2002/Blinkit_Sales_Dashboard" target="_blank" class="project-link-inline" style="font-size:0.65rem;">GitHub →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section-rule" id="experience">
+    <span class="section-rule-label">Experience</span>
+    <span class="section-rule-tag">Work History</span>
+    <div class="section-rule-line"></div>
+    <span class="section-rule-num">02 Roles</span>
+  </div>
+
+  <div class="exp-layout">
+    <div class="exp-col reveal">
+      <div class="exp-company">Fi Money — Epifi Technologies</div>
+      <h3 class="exp-headline">RISK OPERATIONS INTERN</h3>
+      <div class="exp-date">Sep 2025 – Feb 2026 · Bengaluru</div>
+      <ul class="exp-body">
+        <li>Managed <span class="exp-highlight">transaction monitoring & KYC</span> workflows, ~80 cases/day</li>
+        <li>Improved CSAT from <span class="exp-highlight">1–2 to 4–5</span> through onboarding redesign</li>
+        <li>Contributed fraud detection rule to production at <span class="exp-highlight">~70% precision</span></li>
+        <li>Cross-functional coordination across risk, product & compliance</li>
+      </ul>
+    </div>
+    <div class="exp-col reveal">
+      <div class="exp-company">Target Corporation India Pvt Ltd</div>
+      <h3 class="exp-headline">APPRENTICE DATA ANALYTICS</h3>
+      <div class="exp-date">Feb 2025 – Aug 2025 · Bengaluru</div>
+      <ul class="exp-body">
+        <li>Analyzed <span class="exp-highlight">1M+ record</span> inventory datasets using SQL & Python</li>
+        <li>Tracked <span class="exp-highlight">BOH, EOH, OTL</span> KPIs using CTEs & window functions</li>
+        <li>Supported demand forecasting across <span class="exp-highlight">1,497 SKUs</span></li>
+        <li>Prepared leadership-ready decks for supply chain teams</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section-rule" id="skills">
+    <span class="section-rule-label">Skills</span>
+    <span class="section-rule-tag">Tech Stack</span>
+    <div class="section-rule-line"></div>
+  </div>
+
+  <div class="skills-layout reveal">
+    <div class="skill-col">
+      <div class="skill-col-title">Query & Code</div>
+      <div class="skill-items">
+        <span class="skill-item">SQL (CTEs, Window Functions)</span>
+        <span class="skill-item">Trino / HQL</span>
+        <span class="skill-item">Python</span>
+        <span class="skill-item">pandas / NumPy</span>
+        <span class="skill-item">Matplotlib / seaborn</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-title">Machine Learning</div>
+      <div class="skill-items">
+        <span class="skill-item">scikit-learn</span>
+        <span class="skill-item">Gradient Boosting / XGBoost</span>
+        <span class="skill-item">ARIMA / pmdarima</span>
+        <span class="skill-item">SMOTE / imbalanced-learn</span>
+        <span class="skill-item">SHAP</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-title">BI & Tools</div>
+      <div class="skill-items">
+        <span class="skill-item">Power BI</span>
+        <span class="skill-item">MS Excel (Advanced)</span>
+        <span class="skill-item">SAP S/4HANA</span>
+        <span class="skill-item">GitHub / Jupyter</span>
+        <span class="skill-item">Google Colab</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-title">Domain</div>
+      <div class="skill-items">
+        <span class="skill-item">Transaction Monitoring</span>
+        <span class="skill-item">KYC / AML</span>
+        <span class="skill-item">SLA Management</span>
+        <span class="skill-item">Fraud Detection</span>
+        <span class="skill-item">Supply Chain Analytics</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION & CERTS -->
+  <div class="section-rule" id="education">
+    <span class="section-rule-label">Education</span>
+    <span class="section-rule-tag">Credentials</span>
+    <div class="section-rule-line"></div>
+  </div>
+
+  <div class="edu-layout reveal">
+    <div class="edu-cell">
+      <div class="edu-degree">MBA</div>
+      <div class="edu-school">Business Analytics & Marketing</div>
+      <div class="edu-school">PES University, Bengaluru</div>
+      <div class="edu-meta">CGPA 8.72 · Nov 2023 – Aug 2025</div>
+    </div>
+    <div class="edu-cell">
+      <div class="edu-degree">BCA</div>
+      <div class="edu-school">Bachelor of Computer Applications</div>
+      <div class="edu-school">Veerashaiva College, VSKUB</div>
+      <div class="edu-meta">CGPA 8.91 · Oct 2020 – Aug 2023</div>
+    </div>
+    <div class="edu-cell">
+      <div class="edu-degree">Certs</div>
+      <div class="edu-certs">
+        <a href="https://coursera.org/account/accomplishments/verify/V07HHSPA56UC" target="_blank" class="cert-item">
+          Foundations: Data, Data, Everywhere
+          <span class="cert-issuer">Google · Coursera</span>
+        </a>
+        <a href="https://skillsoft.digitalbadges.skillsoft.com/1264d187-d73f-45b1-8ea1-77ca806f7c3d#acc.0oXgtH9L" target="_blank" class="cert-item">
+          Data Analyst Basic KSAT Journey
+          <span class="cert-issuer">Skillsoft</span>
+        </a>
+        <a href="https://www.linkedin.com/learning/certificates/ec5cc4b2e48421f9fdc4278af2df9f77b90e1567d26d9d6977e74f341ba353e7/" target="_blank" class="cert-item">
+          SAP S/4HANA Essential Training
+          <span class="cert-issuer">LinkedIn Learning</span>
+        </a>
+        <a href="https://www.linkedin.com/learning/certificates/e3da310f622b3d43b13ed33b4a470907aa56dc3d9e051e0c1617591211fad9ba/" target="_blank" class="cert-item">
+          SQL: Power and Versatility
+          <span class="cert-issuer">LinkedIn Learning</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER / CONTACT -->
+  <div class="footer" id="contact">
+    <div class="footer-left">
+      <div class="footer-headline">LET'S<br/><span>TALK.</span></div>
+      <div class="footer-links">
+        <a href="mailto:ranjith67h@gmail.com" class="footer-link primary">ranjith67h@gmail.com</a>
+        <a href="https://linkedin.com/in/ranjith-kumar-t-m" target="_blank" class="footer-link">LinkedIn ↗</a>
+        <a href="https://github.com/jith2002" target="_blank" class="footer-link">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-open">
+        Currently available for
+        <span>Analyst & Ops Roles</span>
+      </div>
+      <div class="footer-copy">© 2026 Ranjith Kumar T M · jith2002.github.io</div>
+    </div>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
